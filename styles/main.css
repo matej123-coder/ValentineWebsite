@@ -1,0 +1,270 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Dancing Script", cursive;
+  background-color: #ff6f77;
+}
+.first-page-container {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: auto;
+}
+.valentine-container {
+  width: 370px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.valentine-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+.buttons button {
+  padding: 10px;
+  width: 120px;
+  cursor: pointer;
+  font-size: 35px;
+}
+.yes-button button {
+  background-color: green;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.no-button button {
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.first-page-container.hidden {
+  display: none;
+}
+.second-page-container {
+  display: none;
+}
+.second-page-container.show {
+  display: block;
+}
+.popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: auto;
+  transition: display 0.6s ease-out;
+}
+.popup-header {
+  font-size: 40px;
+  text-align: center;
+}
+.popup.hidden {
+  display: none;
+}
+.bubu-dudu img {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+}
+
+#sparkle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.magic-sparkle {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow:
+    0 0 10px #fff,
+    0 0 20px #ffd700;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) scale(1.5) rotate(360deg);
+    opacity: 0;
+  }
+}
+.main-container {
+  display: none;
+}
+.memory-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  width: 100%;
+  padding: 30px;
+}
+.memory-header {
+  text-align: center;
+  font-size: 35px;
+}
+.memory-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+.memory-item {
+  color: black;
+  padding: 30px;
+  font-size: 18px;
+  line-height: 20px;
+  font-family: "Playfair Display", serif;
+  position: relative;
+  border-radius: 16px;
+  background: #fff;
+  border: 15px solid transparent;
+  border-image-source: url("https://www.transparenttextures.com/patterns/flowers.png");
+  border-image-slice: 30;
+  border-image-repeat: round;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  z-index: 1;
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+
+.memory-item:hover {
+  transform: translateY(-10px) scale(1.05) !important;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+.memory-date {
+  font-size: 14px;
+  color: #ff6b81;
+  display: block;
+  margin-bottom: 6px;
+}
+.memory-item p {
+  overflow: hidden;
+}
+@media (max-width: 1045px) {
+  .memory-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;
+  }
+}
+@media (max-width: 722px) {
+  .memory-content {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .memory-item {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+.love-letter-button {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+.love-letter-button button {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 36px;
+  font-size: 20px;
+  font-family: "Playfair Display", serif;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255, 77, 109, 0.35);
+  transition: all 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.love-letter-button button:hover {
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 15px 35px rgba(255, 77, 109, 0.5);
+}
+
+.love-letter-button button:active {
+  transform: scale(0.97);
+}
+.letter-page-container {
+  display: none;
+}
+.letter-page-container {
+  justify-content: center;
+  padding: 60px 20px;
+}
+.letter-paper {
+  background: #fffaf5;
+  max-width: 680px;
+  width: 100%;
+  padding: 50px 60px;
+  border-radius: 12px;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  font-family: "Playfair Display", serif;
+  line-height: 1.9;
+  color: #4a2c2a;
+  position: relative;
+  font-family: "Dancing Script", cursive;
+  cursor: pointer;
+}
+.letter-date {
+  text-align: right;
+  font-size: 14px;
+  opacity: 0.7;
+  margin-bottom: 40px;
+}
+.letter-paper p {
+  margin-bottom: 20px;
+  font-size: 23px;
+}
+.letter-signature {
+  font-weight: 700;
+}
